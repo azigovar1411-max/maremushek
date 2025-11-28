@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Маремушек 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+background: linear-gradient(to top, #a0e0ff, #ffffff);
+color: #ffffff;
+font-family: 'Pacifico', cursive;
+height: 100vh;
+overflow: hidden;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+position: relative;
+}
+
+/* облака */
+.cloud {
+position: absolute;
+top: -150px;
+font-size: 120px;
+opacity: 0.25;
+animation: moveCloud linear infinite;
+}
+
+@keyframes moveCloud {
+0% { transform: translateX(-200px); }
+100% { transform: translateX(120vw); }
+}
+
+h1 {
+font-size: 60px;
+white-space: nowrap;
+opacity: 0;
+text-shadow: 0 0 20px #ffffff;
+}
+
+button {
+padding: 15px 35px;
+font-size: 26px;
+border: none;
+border-radius: 15px;
+cursor: pointer;
+background: white;
+color: #3399ff;
+margin-top: 30px;
+font-family: 'Pacifico', cursive;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title"></h1>
+<button onclick="start()">Нажми сюда ☁️</button>
+
+<audio id="music" src="https://cdn.pixabay.com/audio/2022/03/15/audio_fcbe1b5c44.mp3"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+// эффект печати
+function typeWriter(text, element) {
+let i = 0;
+element.innerHTML = "";
+let timer = setInterval(() => {
+element.innerHTML += text[i];
+i++;
+if(i === text.length) clearInterval(timer);
+}, 100);
+}
+
+// кнопка запуска
+function start() {
+const title = document.getElementById("title");
+title.style.opacity = 1;
+typeWriter("С днём рождения, Маремушек! 💙", title);
+document.getElementById("music").play();
+startConfetti();
+createClouds();
+}
+
+// конфетти
+function startConfetti() {
+const duration = 5 * 1000;
+const animationEnd = Date.now() + duration;
+const defaults = { startVelocity: 25, spread: 360, ticks: 60, zIndex: 9999 };
+
+const interval = setInterval(function() {
+const timeLeft = animationEnd - Date.now();
+if(timeLeft <= 0) return clearInterval(interval);
+
+const particleCount = 80 * (timeLeft / duration);
+confetti(Object.assign({}, defaults, { particleCount,
+origin: { x: Math.random(), y: Math.random() - 0.2 }
+}));
+}, 250);
+}
+
+// облака
+function createClouds() {
+setInterval(() => {
+let cloud = document.createElement("div");
+cloud.classList.add("cloud");
+cloud.innerHTML = "☁️";
+cloud.style.left = "-150px";
+cloud.style.top = (Math.random() * 60 + 10) + "vh";
+cloud.style.animationDuration = (20 + Math.random()*10) + "s";
+document.body.appendChild(cloud);
+
+setTimeout(() => cloud.remove(), 30000);
+}, 800);
+}
+</script>
+
+</body>
+</html>
